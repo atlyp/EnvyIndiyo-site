@@ -1,0 +1,31 @@
+# ===== Dependencies =====
+indiyo/node_modules/
+server/node_modules/
+
+# ===== Environment variables / secrets =====
+indiyo/.env
+indiyo/.env.local
+server/.env
+server/.env.local
+
+# ===== Build output =====
+indiyo/dist/
+indiyo/build/
+server/dist/
+server/build/
+
+# ===== Logs =====
+indiyo/npm-debug.log*
+server/npm-debug.log*
+*.log
+
+# ===== OS junk files =====
+.DS_Store
+Thumbs.db
+
+# ===== Editor/IDE files =====
+.vscode/
+.idea/
+
+# ===== Uploaded/user content (if applicable) =====
+server/uploads/

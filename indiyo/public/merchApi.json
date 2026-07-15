@@ -1,0 +1,24 @@
+[
+  {
+    "data": [
+      {
+        "title": "Envy My Northface",
+        "price": 9378,
+        "instock": false,
+        "image": "./fkMerch/northface.jpeg"
+      },
+      {
+        "title": "Covet My Gucci",
+        "price": 5037,
+        "instock": false,
+        "image": "./fkMerch/gucci.webp"
+      },
+      {
+        "title": "Ache For My Moncler",
+        "price": 30000,
+        "instock": false,
+        "image": "./fkMerch/moncler.jpeg"
+      }
+    ]
+  }
+]
