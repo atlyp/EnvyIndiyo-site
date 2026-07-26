@@ -1,6 +1,6 @@
 export const Card = ({ title, price, instock, imgPath }) => {
   return (
-    <div class="w-full transition duration-700 max-w-sm bg-neutral-primary-soft p-6 border border-default rounded-base shadow-xs opacity-[0.54] hover:opacity-100">
+    <div class="w-full transition duration-700 max-w-sm  p-6 border border-default rounded-base shadow-xs opacity-[0.54] hover:opacity-100">
       <a href="#">
         <img
           class="rounded-base mb-6"

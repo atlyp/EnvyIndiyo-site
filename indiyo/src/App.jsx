@@ -12,7 +12,7 @@ function App() {
     <>
       <div className="main-container">
         <div className="h-screen w-screen">
-          <div className="mainBg bg-center overflow-y-auto object-cover h-full  bg-[url(/artistPics/b&wIndio.jpeg)]">
+          <div className="mainBg bg-center overflow-y-auto  h-full  bg-[url(/ap1_mobile.jpg)]  md:bg-[url(/artistPics/b&wIndio.jpeg)] md:">
             <Navbar />
             <Routes>
               <Route path="/" element={<Home />} />
