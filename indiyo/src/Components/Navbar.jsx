@@ -3,7 +3,7 @@ import { GiMusicalScore, GiShoppingBag } from "react-icons/gi";
 import { CiHome } from "react-icons/ci";
 
 import { MdAccountTree } from "react-icons/md";
-import { useNavigate } from "react-router";
+import { useNavigate, useLocation } from "react-router";
 
 /**
  * LiquidGlassNavbar
@@ -17,9 +17,42 @@ import { useNavigate } from "react-router";
  */
 export function Navbar() {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // --- NAV ITEM DATA ---------------------------------------------------
+  // Each item pairs a label with its icon. Mapped over below to render buttons.
+  const navItems = [
+    {
+      label: "Home",
+      icon: <CiHome />,
+      path: "/",
+    },
+    {
+      label: "Shop",
+      icon: <GiShoppingBag className="text-2xl" />,
+      path: "/shopping",
+    },
+    {
+      label: "Archive",
+      icon: <GiMusicalScore className="text-2xl " />,
+      path: "/archive",
+    },
+    {
+      label: "Sign up",
+      icon: <MdAccountTree className="text-2xl" />,
+      path: "/signup",
+    },
+  ];
+
+  // Get active index from current location path
+  const getActiveIndexFromPath = (path) => {
+    const item = navItems.findIndex((item) => item.path === path);
+    return item !== -1 ? item : 0;
+  };
+
   // --- STATE ---------------------------------------------------------
   const [theme, setTheme] = useState("light"); // "light" | "dark" — drives the [data-theme] CSS variables
-  const [activeIndex, setActiveIndex] = useState(0); // which nav button is currently selected
+  const [activeIndex, setActiveIndex] = useState(getActiveIndexFromPath(location.pathname)); // which nav button is currently selected
   const [pillStyle, setPillStyle] = useState({
     width: 0,
     transform: "translateX(0px)",
@@ -30,27 +63,6 @@ export function Navbar() {
   const navRef = useRef(null); // the <nav> element, used to calculate mouse position for the glare
   const glareRef = useRef(null); // the glare <div>, updated directly via CSS vars (bypasses React state for perf)
   const btnRefs = useRef([]); // array of button DOM nodes, used to measure width/offset for the pill
-
-  // --- NAV ITEM DATA ---------------------------------------------------
-  // Each item pairs a label with its icon. Mapped over below to render buttons.
-  const navItems = [
-    {
-      label: "Home",
-      icon: <CiHome />,
-    },
-    {
-      label: "Shop",
-      icon: <GiShoppingBag className="text-2xl" />,
-    },
-    {
-      label: "Archive",
-      icon: <GiMusicalScore className="text-2xl " />,
-    },
-    {
-      label: "Sign up",
-      icon: <MdAccountTree className="text-2xl" />,
-    },
-  ];
 
   // --- PILL POSITIONING -------------------------------------------------
   // Measures the target button's width/offsetLeft and moves the pill there.
@@ -79,6 +91,15 @@ export function Navbar() {
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Sync active index with location changes (navigation or refresh)
+  useEffect(() => {
+    const newIndex = getActiveIndexFromPath(location.pathname);
+    setActiveIndex(newIndex);
+    const id = setTimeout(() => updatePill(newIndex, true), 50);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname]);
 
   // When the theme changes, font-weight/rendering can subtly shift button
   // widths, so re-measure and animate the pill to its (possibly new) position.
@@ -161,15 +182,7 @@ export function Navbar() {
                 ref={(el) => (btnRefs.current[index] = el)} // store DOM node so updatePill can measure it
                 className={`nav-btn${index === activeIndex ? " active" : ""}`}
                 onClick={() => {
-                  if (item.label.toLowerCase() == "shop") {
-                    navigate("/shopping");
-                  } else if (item.label.toLowerCase() == "home") {
-                    navigate("/");
-                  } else if (item.label.toLowerCase() == "archive") {
-                    navigate("/archive");
-                  } else if (item.label.toLowerCase() == "sign up") {
-                    navigate("/signup");
-                  }
+                  navigate(item.path);
                   handleSelect(index);
                 }}
               >
