@@ -29,11 +29,13 @@ const LAYER_CONFIG = [
 ];
 
 const IMAGE_PATHS = [
-  "/public/artistPics/colorIndi.jpeg",
-  "/public/artistPics/tooHot.jpeg",
-  "/public/artistPics/tooHot.jpeg",
-  "/public/artistPics/a.jpg",
-  "/public/artistPics/b.jpg",
+  "/img/sunset-800.webp",
+  "/img/too-hot-cover-800.webp",
+  "/img/mi-chico-cover-800.webp",
+  "/img/braids-800.webp",
+  "/img/city-night-800.webp",
+  "/img/racing-jacket-800.webp",
+  "/img/portrait-bw-1000.webp",
 ];
 
 function rand(min, max) {
@@ -364,10 +366,12 @@ export default function ParallaxGalleryScroll() {
     }
 
     // Wheel / trackpad handling.
+    // Only horizontal wheel/trackpad gestures scrub the gallery, so vertical
+    // scrolling still moves the page when the gallery is embedded in it.
     function onWheel(e) {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
       e.preventDefault();
-      const delta =
-        Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      const delta = e.deltaX;
       if (delta === 0) return;
       const direction = delta > 0 ? 1 : -1;
       const acceleration = 0.8;
@@ -414,21 +418,8 @@ export default function ParallaxGalleryScroll() {
 
   return (
     <div
-      style={{
-        position: "fixed",
-        inset: 0,
-        margin: 0,
-        background: "#111",
-        color: "#fff",
-        fontFamily: "system-ui, 'Segoe UI', Roboto, sans-serif",
-        overflow: "hidden",
-        zIndex:'-1'
-      }}
-    >
-      <div
-        ref={containerRef}
-        style={{ position: "fixed", inset: 0, overflow: "hidden" }}
-      />
-    </div>
+      ref={containerRef}
+      className="absolute inset-0 cursor-grab touch-pan-y active:cursor-grabbing"
+    />
   );
 }
